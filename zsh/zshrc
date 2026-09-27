@@ -41,7 +41,6 @@ source $ZSH/oh-my-zsh.sh
 # ------------------------------
 # Aliases
 alias flameshot="QT_SCALE_FACTOR=0.57094 flameshot &> /dev/null & disown $1"
-alias libreoffice="GDK_BACKEND=x11 libreoffice &> /dev/null & disown $1"
 # ------------------------------
 
 # ------------------------------

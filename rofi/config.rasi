@@ -1,7 +1,9 @@
 configuration {
-    modi: "drun";
-	width: 40;
-    lines: 15;
+    modi: "drun,run";
+    drun-display-format: "{name}";
+    display-drun: "run";
+    display-run: "cmd";
+    show-icons: true;
 /*	columns: 1;*/
     font: "DejaVuSansMono 13";
 /*	bw: 1;*/
@@ -10,7 +12,6 @@ configuration {
 /*	yoffset: 0;*/
 /*	xoffset: 0;*/
 /*	fixed-num-lines: true;*/
-    /* show-icons: true; */
     terminal: "alacritty";
     ssh-client: "ssh";
     ssh-command: "{terminal} -e {ssh-client} {host} [-p {port}]";
@@ -46,7 +47,6 @@ configuration {
     /* separator-style: "dash"; */
     hide-scrollbar: true;
 /*	fullscreen: false;*/
-    fake-transparency: true;
     /* dpi: -1; */
 /*	threads: 0;*/
 /*	scrollbar-width: 8;*/
@@ -150,4 +150,5 @@ configuration {
 }
 // @theme "gruvbox-dark-hard"
 
-@theme "/usr/share/rofi/themes/Adapta-Nokto.rasi"
+/* was: @theme "/usr/share/rofi/themes/Adapta-Nokto.rasi" (backup: config.rasi.bak-hypr) */
+@theme "bspwm-rs.rasi"

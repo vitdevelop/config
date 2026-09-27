@@ -2,8 +2,13 @@
 vt = 1
 
 [default_session]
-# regreet runs inside Hyprland (package from install-window-manager.sh)
-# wrapped with systemd-cat so Hyprland's own log reaches the journal instead of a VT nobody
-# reads; see it with: journalctl -t hyprland-greeter
-command = "systemd-cat -t hyprland-greeter start-hyprland -- --config /etc/greetd/hypr/hyprland.lua"
+# regreet runs inside bspwm-rs (built from ~/Workspace/wayland/bspwm-rs, package bspwm-rs-git).
+# The greeter account's own $HOME is "/" (unwritable), so XDG_CONFIG_HOME points bspwm-rs at
+# /etc/greetd/bspwm/bspwmrc instead of relying on its usual $HOME/.config/bspwm/bspwmrc.
+# Wrapped with systemd-cat so bspwm-rs's log reaches the journal instead of a VT nobody reads;
+# see it with: journalctl -t bspwm-rs-greeter
+#
+# To go back to the Hyprland greeter instead:
+# command = "systemd-cat -t hyprland-greeter start-hyprland -- --config /etc/greetd/hypr/hyprland.lua"
+command = "env XDG_CONFIG_HOME=/etc/greetd systemd-cat -t bspwm-rs-greeter bspwm-rs-session"
 user = "greeter"
