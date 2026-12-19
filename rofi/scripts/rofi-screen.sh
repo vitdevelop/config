@@ -1,12 +1,14 @@
 #!/bin/bash
-# Screen layout menu (wlr-randr). First output is the primary one.
+# Screen layout menu (wlr-randr through wlr-output-management). First output is the primary one.
+# A virtual display is a bspwm-rs headless output
+# (`bspc output --create-headless`, named HEADLESS-N; stream it with `wayvnc HEADLESS-1`).
 
 mapfile -t outs < <(wlr-randr | awk '/^[^ ]/ {print $1}')
 main=${outs[0]}
 other=${outs[1]}
 headless=$(printf '%s\n' "${outs[@]}" | grep '^HEADLESS' | head -1)
 
-desktop_icon=$''
+desktop_icon=$''
 
 choices=""
 if [ -n "$other" ]; then
@@ -45,6 +47,6 @@ case "$chosen" in
     *"Only $main") pkill -x wl-mirror; wlr-randr --output "$main" --on --output "$other" --off ;;
     *"Only $other") wlr-randr --output "$other" --on --output "$main" --off ;;
     *"On all") for o in "${outs[@]}"; do wlr-randr --output "$o" --on; done ;;
-    *"Add virtual display") hyprctl output create headless ;;
-    *"Remove virtual display") hyprctl output remove "$headless" ;;
+    *"Add virtual display") bspc output --create-headless ;;
+    *"Remove virtual display") bspc output "$headless" --remove ;;
 esac

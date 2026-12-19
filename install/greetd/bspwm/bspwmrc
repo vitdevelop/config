@@ -1,0 +1,8 @@
+#!/bin/sh
+# Greeter session: bspwm-rs as the compositor for ReGreet, exits when the greeter exits
+
+bspc config border_width 0
+bspc config window_gap 0
+
+regreet
+bspc quit

@@ -27,7 +27,6 @@ mkdir -p $HOME/.local/go/bin
 mkdir -p $HOME/Downloads
 mkdir -p $HOME/Documents
 mkdir -p $HOME/Workspace
-mkdir -p $HOME/VirtualBox
 mkdir -p $HOME/Desktop
 mkdir -p $HOME/Screenshots
 mkdir -p $HOME/Video
@@ -41,6 +40,7 @@ sh $INSTALL_DIR/install-yay.sh
 
 echo "Installing Window Manager"
 sh $INSTALL_DIR/install-window-manager.sh
+sh $INSTALL_DIR/install-bspwm-rs.sh # before the greeter, which runs inside it
 sh $INSTALL_DIR/install-greeter.sh
 
 echo "Installing System"

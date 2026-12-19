@@ -34,17 +34,9 @@ python-pip
 # ripgrep
 rustup
 # s3cmd
-virtualbox
-virtualbox-host-dkms
 )
 
 func_iterate_install "${packages[@]}"
-
-packages=(
-vagrant
-)
-
-func_iterate_install_aur "${packages[@]}"
 
 ###############################################################################
 

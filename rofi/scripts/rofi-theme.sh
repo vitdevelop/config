@@ -1,4 +1,5 @@
 #!/bin/bash
+# Light/dark preference menu (read through the settings portal).
 
 choices="default\nlight\ndark"
 

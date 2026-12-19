@@ -1,0 +1,219 @@
+# bspwm-rs hotkeys: the sxhkdrc from ~/.config's git history (install/workbook/sxhkdrc), with the
+# X11-only parts replaced (dmenu -> rofi, betterlockscreen -> swaylock, xbacklight -> brightnessctl,
+# fastcompmgr removed) and the Wayland extras from hyprland.lua (clipboard history, screenshot,
+# media keys) added.
+# `super` is the physical Alt key where session.env sets altwin:swap_alt_win (workbook, and the
+# launcher's default), and Cmd on the macbook. See install/{macbook,workbook}/bspwm-rs/session.env.
+
+# terminal emulator
+super + Return
+	alacritty
+
+# program launcher
+super + space
+	rofi -show drun
+super + alt + space
+	rofi -show run
+
+# window switcher
+super + shift + Tab
+	rofi -show window
+
+# clipboard history (Escape leaves the clipboard as it is)
+super + v
+	s=$(cliphist list | rofi -dmenu -i -p clipboard -display-columns 2) && printf '%s' "$s" | cliphist decode | wl-copy
+
+# reload the hotkeys
+super + Escape
+	pkill -USR1 -x bspwm-rs
+
+#
+# bspwm hotkeys
+#
+
+# quit/restart bspwm (restart is a live reload of bspwmrc and this file)
+super + alt + {q,r}
+	bspc {quit,wm -r}
+
+# restart this session's waybar (a child of bspwm-rs, see bspwmrc's autostart)
+super + alt + shift + r
+	bspc wm --respawn waybar -c ~/.config/waybar/config.jsonc -s ~/.config/waybar/style.css
+
+# close and kill
+super + {_,shift + }w
+	bspc node -{c,k}
+
+# alternate between the tiled and monocle layout
+super + m
+	bspc desktop -l next
+
+# send the newest marked node to the newest preselected node
+super + y
+	bspc node newest.marked.local -n newest.!automatic.local
+
+# swap the current node and the biggest node in current desktop
+super + g
+	bspc node -s biggest.local
+
+# swap the current node and the biggest node in all desktops
+super + shift + g
+	bspc node -s biggest
+
+#
+# state/flags
+#
+
+# set the window state
+super + {t,shift + t,s,f}
+	bspc node -t {tiled,pseudo_tiled,floating,~fullscreen}
+
+# set the node flags
+super + ctrl + {m,x,y,z}
+	bspc node -g {marked,locked,sticky,private}
+
+#
+# focus/swap
+#
+
+# focus/swap the node in the given direction
+super + {_,shift + }{h,j,k,l}
+	bspc node -{f,s} {west,south,north,east}
+
+# focus the node for the given path jump
+super + {p,b,comma,period}
+	bspc node -f @{parent,brother,first,second}
+
+# focus the next/previous node in the current desktop
+super + {_,shift + }c
+	bspc node -f {next,prev}.local
+
+# focus the next/previous desktop in the current monitor
+super + bracket{left,right}
+	bspc desktop -f {prev,next}.local
+
+# focus the last node/desktop
+super + {grave,Tab}
+	bspc {node,desktop} -f last
+
+# focus the older or newer node in the focus history
+super + {o,i}
+	bspc wm -h off; \
+	bspc node {older,newer} -f; \
+	bspc wm -h on
+
+# send to the given desktop
+super + shift + {1-9,0}
+	id=$(bspc query -N -n); bspc node -d ^{1-9,10}; bspc node -f ${id}
+
+# focus to the given desktop
+super + {1-9,0}
+	bspc desktop -f '^{1-9,10}'
+
+# rotate the tree
+super + {_,shift + }r
+	bspc node @/ -R {90,-90}
+
+#
+# preselect
+#
+
+# preselect the direction
+super + ctrl + {h,j,k,l}
+	bspc node -p {west,south,north,east}
+
+# preselect the ratio
+super + ctrl + {1-9}
+	bspc node -o 0.{1-9}
+
+# cancel the preselection for the focused node
+super + ctrl + space
+	bspc node -p cancel
+
+# cancel the preselection for the focused desktop
+super + ctrl + shift + space
+	bspc query -N -d | xargs -I id -n 1 bspc node id -p cancel
+
+#
+# move/resize
+#
+
+# expand a window by moving one of its side outward
+super + alt + {h,j,k,l}
+	bspc node -z {left -20 0,bottom 0 20,top 0 -20,right 20 0}
+
+# contract a window by moving one of its side inward
+super + alt + shift + {h,j,k,l}
+	bspc node -z {right -20 0,top 0 20,bottom 0 -20,left 20 0}
+
+# move a floating window
+super + {Left,Down,Up,Right}
+	bspc node -v {-20 0,0 20,0 -20,20 0}
+
+#
+# applications
+#
+
+super + shift + b
+	firefox
+
+# file manager
+super + shift + Return
+	alacritty -e vifmrun
+super + alt + shift + Return
+	nautilus
+
+super + shift + i
+	~/.local/idea/bin/idea.sh nosplash
+
+super + shift + p
+	alacritty -e htop
+
+super + alt + shift + p
+	alacritty -e glances
+
+super + shift + m
+	alacritty -e cmus
+
+# lock the screen
+super + alt + ctrl + q
+	swaylock -F -f -i /usr/share/backgrounds/archlinux/landscape.jpg
+
+# screenshot of a region to the clipboard
+Print
+	grim -g "$(slurp)" - | wl-copy
+
+# menus
+super + alt + ctrl + 0
+	~/.config/rofi/scripts/rofi-poweroff.sh
+super + alt + ctrl + 1
+	~/.config/rofi/scripts/rofi-cfg.sh
+super + alt + ctrl + 8
+	~/.config/rofi/scripts/rofi-theme.sh
+super + alt + ctrl + 9
+	~/.config/rofi/scripts/rofi-screen.sh
+
+# display light
+super + F6
+	brightnessctl set 5%-
+super + F7
+	brightnessctl set +5%
+
+# audio
+XF86AudioMute
+	pactl set-sink-mute @DEFAULT_SINK@ toggle
+XF86Audio{Raise,Lower}Volume
+	pactl set-sink-volume @DEFAULT_SINK@ {+,-}2%
+XF86Audio{Play,Prev,Next}
+	playerctl {play-pause,previous,next}
+
+# dunst: close last notification / all / pop one from history
+ctrl + alt + space
+	dunstctl close
+ctrl + shift + space
+	dunstctl close-all
+ctrl + grave
+	dunstctl history-pop
+
+# open a calculator as a floating window
+XF86Calculator
+	bspc rule -a \* -o state=floating && galculator

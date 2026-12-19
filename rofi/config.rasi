@@ -1,5 +1,9 @@
 configuration {
-    modi: "drun,run";
+    modes: "drun,run,window";
+    matching: "fuzzy";
+    sort: true;
+    sorting-method: "fzf";
+    drun-match-fields: "name,generic,keywords";
     drun-display-format: "{name}";
     display-drun: "run";
     display-run: "cmd";

@@ -1,4 +1,5 @@
 #!/bin/bash
 
-# links the workbook variants of the configs into ~/.config
-ln -sf $HOME/.config/install/workbook/hypr/hyprland.lua $HOME/.config/hypr/hyprland.lua
+# links the workbook variants of the configs into ~/.config (everything else is shared)
+mkdir -p $HOME/.config/bspwm-rs
+ln -sf $HOME/.config/install/workbook/bspwm-rs/session.env $HOME/.config/bspwm-rs/session.env

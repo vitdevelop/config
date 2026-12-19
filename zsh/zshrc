@@ -72,7 +72,6 @@ alias cfg-sxhkd="nvim ~/.config/sxhkd/sxhkdrc"
 alias cfg-bspwm="nvim ~/.config/bspwm/bspwmrc"
 alias cfg-polybar="nvim ~/.config/polybar/config.ini ~/.config/polybar/modules.ini"
 alias cfg-install="nvim ~/.config/install/install.sh"
-alias cfg-qutebrowser="nvim ~/.config/qutebrowser/config.py"
 alias cfg-vifm="nvim ~/.config/vifm/vifmrc"
 alias cfg-river="nvim ~/.config/river/init"
 alias cfg-waybar="nvim ~/.config/waybar/config.jsonc"
@@ -89,6 +88,7 @@ alias intellij-cheatsheet="nohup evince ~/Workspace/Documentation/IntelliJIDEA_R
 alias h="hostname"
 alias tree="tree -C"
 alias http-server="python -m SimpleHTTPServer 5000"
+alias claude-work='CLAUDE_CONFIG_DIR=$HOME/.claude-work claude'
 
 # Docker
 # ------------------------------
@@ -139,7 +139,6 @@ alias mv='mv -i'
 alias rm='rm -i'
 
 
-alias mail='evolution'
 
 # get error messages from journalctl
 alias jctl="journalctl -p 3 -xb"

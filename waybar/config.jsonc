@@ -7,7 +7,7 @@
   "spacing": 4, // Gaps between modules (4px)
   // Choose the order of the modules
   "modules-left": [
-    "hyprland/workspaces",
+    "ext/workspaces",
     "disk#root",
     "disk#home"
   ],
@@ -31,12 +31,10 @@
     "tray"
   ],
   // Modules configuration
-  "hyprland/workspaces": {
+  "ext/workspaces": {
     "format": "{icon}",
     "sort-by-id": true,
-    "persistent-workspaces": {
-      "*": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-    },
+    "on-click": "activate",
     "format-icons": {"1": "\ue07a", "2": "\uf120", "3": "\ue745", "4": "\uf120", "5": "\uf013", "6": "\uf268", "7": "\uf121", "8": "\uf1b6", "9": "\uf2c6", "10": "\uf1bc"}
   },
   "mpris": {

@@ -2,11 +2,9 @@
 #set -e
 
 # Installs greetd + ReGreet (https://github.com/rharish101/ReGreet),
-# ReGreet runs inside bspwm-rs (Hyprland remains available as a fallback session, selectable
-# from ReGreet's own dropdown once logged in as a regular user).
-# Needs bspwm-rs-git built and installed separately first:
-#   cd ~/Workspace/wayland/bspwm-rs/packaging/arch && makepkg -si
-# (installs bspwm-rs, bspc-rs, bspwm-rs-session and the bspwm-rs.desktop wayland-session entry)
+# ReGreet runs inside bspwm-rs.
+# Needs bspwm-rs-git, run install-bspwm-rs.sh first
+# (it installs bspwm-rs, bspc-rs, bspwm-rs-session and the bspwm-rs.desktop wayland-session entry)
 
 INSTALL_DIR="$(dirname "$(readlink -f "$0")")"
 
@@ -29,7 +27,6 @@ func_iterate_install "${packages[@]}"
 
 func_print "Configuring greetd" 5
 
-sudo install -d /etc/greetd/hypr
 sudo install -d /etc/greetd/bspwm
 sudo install -m 644 $INSTALL_DIR/greetd/config.toml /etc/greetd/config.toml
 sudo install -m 644 $INSTALL_DIR/greetd/regreet.toml /etc/greetd/regreet.toml
@@ -37,9 +34,6 @@ sudo install -m 644 $INSTALL_DIR/greetd/regreet.toml /etc/greetd/regreet.toml
 magick /usr/share/backgrounds/archlinux/landscape.jpg -blur 0x15 /tmp/greeter-background.jpg
 sudo install -m 644 /tmp/greeter-background.jpg /etc/greetd/background.jpg
 rm /tmp/greeter-background.jpg
-# kept installed even though bspwm-rs is now the default, so switching config.toml back to it
-# (see the comment there) works without re-running this script
-sudo install -m 644 $INSTALL_DIR/greetd/hyprland.lua /etc/greetd/hypr/hyprland.lua
 sudo install -m 755 $INSTALL_DIR/greetd/bspwm/bspwmrc /etc/greetd/bspwm/bspwmrc
 
 # Auto-unlock the gnome-keyring on login (needed by apps that store secrets there, e.g. some

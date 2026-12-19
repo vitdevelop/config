@@ -64,7 +64,6 @@ func_print "Installing software for category 'Office'" 5
 packages=(
 evince
 libreoffice-still
-#evolution
 #foliate
 #xpdf
 )

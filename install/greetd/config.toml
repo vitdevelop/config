@@ -7,8 +7,5 @@ vt = 1
 # /etc/greetd/bspwm/bspwmrc instead of relying on its usual $HOME/.config/bspwm/bspwmrc.
 # Wrapped with systemd-cat so bspwm-rs's log reaches the journal instead of a VT nobody reads;
 # see it with: journalctl -t bspwm-rs-greeter
-#
-# To go back to the Hyprland greeter instead:
-# command = "systemd-cat -t hyprland-greeter start-hyprland -- --config /etc/greetd/hypr/hyprland.lua"
 command = "env XDG_CONFIG_HOME=/etc/greetd systemd-cat -t bspwm-rs-greeter bspwm-rs-session"
 user = "greeter"

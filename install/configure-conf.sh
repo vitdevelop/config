@@ -47,18 +47,7 @@ ln -s --relative $HOME/.config/git/gitconfig $HOME/.gitconfig
 ln -s --relative $HOME/.config/k9s/skin.yml $HOME/.k9s/skin.yml
 ln -s --relative $HOME/.config/cargo $HOME/.cargo
 
-func_print "Creating application links" 3
-ln -s --relative $HOME/.config/bin/rofi-cfg.sh $HOME/.local/bin/rofi-cfg.sh
-ln -s --relative $HOME/.config/bin/rofi-poweroff.sh $HOME/.local/bin/rofi-poweroff.sh
-ln -s --relative $HOME/.config/bin/rofi-theme.sh $HOME/.local/bin/rofi-theme.sh
-ln -s --relative $HOME/.config/bin/rofi-screen.sh $HOME/.local/bin/rofi-screen.sh
-
 sudo chsh -s /bin/zsh $USER
-
-#vboxmanage setproperty machinefolder ~/VirtualBox
-
-#mkdir -p $HOME/.local/share/qutebrowser
-#touch $HOME/.local/share/qutebrowser/blocked-hosts
 
 rm -rf $HOME/config
 cd $HOME
