@@ -1,9 +1,12 @@
-# bspwm-rs hotkeys: the sxhkdrc from ~/.config's git history (install/workbook/sxhkdrc), with the
+# Hotkeys shared by all machines. build.sh joins this file and the machine's own one into sxhkdrc
+# (generated, do not edit): sxhkd/pc, or SXHKD_MACHINE from session.env.
+#
+# bspwm-rs hotkeys: the sxhkdrc from ~/.config's git history, with the
 # X11-only parts replaced (dmenu -> rofi, betterlockscreen -> swaylock, xbacklight -> brightnessctl,
 # fastcompmgr removed) and the Wayland extras from hyprland.lua (clipboard history, screenshot,
 # media keys) added.
-# `super` is the physical Alt key where session.env sets altwin:swap_alt_win (workbook, and the
-# launcher's default), and Cmd on the macbook. See install/{macbook,workbook}/bspwm-rs/session.env.
+# `super` is the physical Alt key with altwin:swap_alt_win (the launcher's default, used on
+# the PC), and Cmd on the macbook. See install/macbook/bspwm-rs/session.env.
 
 # terminal emulator
 super + Return
@@ -25,7 +28,7 @@ super + v
 
 # reload the hotkeys
 super + Escape
-	pkill -USR1 -x bspwm-rs
+	~/.config/sxhkd/build.sh
 
 #
 # bspwm hotkeys
@@ -37,7 +40,7 @@ super + alt + {q,r}
 
 # restart this session's waybar (a child of bspwm-rs, see bspwmrc's autostart)
 super + alt + shift + r
-	bspc wm --respawn waybar -c ~/.config/waybar/config.jsonc -s ~/.config/waybar/style.css
+	bspc wm --respawn waybar -c "${WAYBAR_CONFIG:-$HOME/.config/waybar/config.jsonc}" -s ~/.config/waybar/style.css
 
 # close and kill
 super + {_,shift + }w
@@ -192,12 +195,6 @@ super + alt + ctrl + 8
 super + alt + ctrl + 9
 	~/.config/rofi/scripts/rofi-screen.sh
 
-# display light
-super + F6
-	brightnessctl set 5%-
-super + F7
-	brightnessctl set +5%
-
 # audio
 XF86AudioMute
 	pactl set-sink-mute @DEFAULT_SINK@ toggle
@@ -217,27 +214,3 @@ ctrl + grave
 # open a calculator as a floating window
 XF86Calculator
 	bspc rule -a \* -o state=floating && galculator
-
-#
-# touchpad gestures
-#
-
-# three fingers left/right: next/previous desktop
-gesture:swipe:3:{left,right}
-	bspc desktop -f {next,prev}.local
-
-# three fingers up: window list
-gesture:swipe:3:up
-	rofi -show window
-
-# three fingers down: toggle monocle
-gesture:swipe:3:down
-	bspc desktop -l next
-
-# four fingers pinch: program launcher
-gesture:pinch:4:in
-	rofi -show drun
-
-# four fingers spread: toggle fullscreen
-gesture:pinch:4:out
-	bspc node -t ~fullscreen

@@ -2,6 +2,14 @@
 # bspwm-rs session config: the old bspwmrc from ~/.config's git history, plus the Wayland extras from hyprland.lua.
 # Run by bspwm-rs at startup and again on `bspc wm -r`.
 
+# This machine's own values (WAYBAR_CONFIG, BSPWM_MACHINE, ...). The launcher reads them at login;
+# reading them here too makes `bspc wm -r` pick up changes.
+CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}"
+[ -r "$CONFIG_DIR/bspwm-rs/session.env" ] && . "$CONFIG_DIR/bspwm-rs/session.env"
+
+# Join the shared and the machine's hotkeys into sxhkdrc and load it
+"$CONFIG_DIR/sxhkd/build.sh"
+
 # Desktops 1-10 on every monitor (same base-1 layout as the Hyprland workspaces; the old config used roman numerals).
 for m in $(bspc query -M); do
 	bspc monitor "$m" -d 1 2 3 4 5 6 7 8 9 10
@@ -27,15 +35,11 @@ bspc config presel_feedback_color '#404040'
 # --- Input (replaces Hyprland's `input` block; the layout itself comes from the
 # XKB_DEFAULT_* variables exported by bspwm-rs-session) ------------------------
 bspc input keyboard -r 66 350
-# Touchpads only (mice keep their own settings); one plugged in later gets them too.
-bspc input touchpad --natural-scroll on
-# click with two fingers: right button, with three: middle
-bspc input touchpad --click-method clickfinger
-bspc input touchpad --tap on
-# ignore the touchpad while typing
-bspc input touchpad --dwt on
-bspc input touchpad --accel 0.3
-bspc input touchpad --scroll-factor 0.7
+# Scroll Lock LED on = second layout; waybar/keyboard-layout.sh reads it. Same defaults as bspwm-rs-session.
+bspc input keyboard --options "${XKB_DEFAULT_OPTIONS-grp:ralt_rshift_toggle,caps:escape,altwin:swap_alt_win},grp_led:scroll"
+
+# --- This machine's own settings (install/macbook/bspwm/macbook on the macbook, none on the PC) ---
+[ -r "$BSPWM_MACHINE" ] && . "$BSPWM_MACHINE"
 
 # --- Rules: from the old bspwmrc. Wayland app ids differ in case from X11 classes, so both are listed. ---
 bspc rule -a TelegramDesktop desktop='^9' follow=on
@@ -65,7 +69,8 @@ WAYBAR_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/waybar"
 	systemctl --user restart xdg-desktop-portal-wlr xdg-desktop-portal
 } >/dev/null 2>&1 &
 bspc wm --spawn swaybg -i /usr/share/backgrounds/archlinux/landscape.jpg
-bspc wm --spawn waybar -c "$WAYBAR_DIR/config.jsonc" -s "$WAYBAR_DIR/style.css"
+# WAYBAR_CONFIG: set in session.env on a machine with its own bar config
+bspc wm --spawn waybar -c "${WAYBAR_CONFIG:-$WAYBAR_DIR/config.jsonc}" -s "$WAYBAR_DIR/style.css"
 bspc wm --spawn kanshi
 bspc wm --spawn gammastep
 bspc wm --spawn dunst

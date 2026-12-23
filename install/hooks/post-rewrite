@@ -1,0 +1,4 @@
+#!/bin/sh
+# after `git pull --rebase` that replayed local commits (not after commit --amend)
+[ "$1" = rebase ] && install/apply-config.sh --pulled
+true

@@ -1,0 +1,34 @@
+# Hotkeys only for the macbook, added to sxhkd/common by sxhkd/build.sh
+
+# display light
+# (-n1: never turn the screen fully off)
+XF86MonBrightness{Down,Up}
+	brightnessctl -n1 set {5%-,+5%}
+
+# keyboard light
+XF86KbdBrightness{Down,Up}
+	brightnessctl -d '*::kbd_backlight' set {5%-,+5%}
+
+#
+# touchpad gestures
+#
+
+# three fingers left/right: next/previous desktop
+gesture:swipe:3:{left,right}
+	bspc desktop -f {next,prev}.local
+
+# three fingers up: window list
+gesture:swipe:3:up
+	rofi -show window
+
+# three fingers down: toggle monocle
+gesture:swipe:3:down
+	bspc desktop -l next
+
+# four fingers pinch: program launcher
+gesture:pinch:4:in
+	rofi -show drun
+
+# four fingers spread: toggle fullscreen
+gesture:pinch:4:out
+	bspc node -t ~fullscreen

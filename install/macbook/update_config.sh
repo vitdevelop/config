@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# links the macbook variants of the configs into ~/.config (bspwmrc, sxhkdrc and rofi are shared)
+# links the macbook session.env into ~/.config; it points bspwm, waybar and sxhkd at install/macbook
+# (everything else is shared)
 mkdir -p $HOME/.config/bspwm-rs
 ln -sf $HOME/.config/install/macbook/bspwm-rs/session.env $HOME/.config/bspwm-rs/session.env
-ln -sf $HOME/.config/install/macbook/waybar/config.jsonc $HOME/.config/waybar/config.jsonc

@@ -10,8 +10,8 @@ case "$chosen" in
     ideavim) alacritty -e nvim -- $HOME/.config/idea/ideavimrc ;;
     zsh) alacritty -e nvim -- $HOME/.config/zsh/zshrc ;;
     bspwmrc) alacritty -e nvim -- $HOME/.config/bspwm/bspwmrc ;;
-    sxhkdrc) alacritty -e nvim -- $HOME/.config/sxhkd/sxhkdrc ;;
-    waybar) alacritty -e nvim -- $HOME/.config/waybar/config.jsonc ;;
+    sxhkdrc) alacritty -e nvim -- $HOME/.config/sxhkd/common ;;
+    waybar) alacritty -e nvim -- "${WAYBAR_CONFIG:-$HOME/.config/waybar/config.jsonc}" ;;
     vifm) alacritty -e nvim -- $HOME/.config/vifm/vifmrc ;;
     tmux) alacritty -e nvim -- $HOME/.config/tmux/tmux.conf ;;
     alacritty) alacritty -e nvim -- $HOME/.config/alacritty/alacritty.toml ;;

@@ -25,10 +25,17 @@
     // "custom/nvidia",
     "battery",
     // "battery#bat2",
+    "custom/keyboard-layout",
     "clock",
     "tray"
   ],
   // Modules configuration
+  "custom/keyboard-layout": {
+    "exec": "~/.config/waybar/keyboard-layout.sh",
+    "restart-interval": 5,
+    "format": "\uf11c {}",
+    "tooltip": false
+  },
   "ext/workspaces": {
     "format": "{icon}",
     "sort-by-id": true,
@@ -74,8 +81,9 @@
     "interval": 1
   },
   "temperature": {
-    "thermal-zone": 2,
-    // "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input",
+    // CPU package; thermal-zone 2 is the battery here
+    "hwmon-path-abs": "/sys/devices/platform/coretemp.0/hwmon",
+    "input-filename": "temp1_input",
     "critical-threshold": 80,
     "interval": 2,
     // "format-critical": "{temperatureC}°C {icon}",

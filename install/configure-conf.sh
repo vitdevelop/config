@@ -16,6 +16,10 @@ mkdir -p $HOME/.config
 cp -rf $HOME/config/* $HOME/.config/
 cp -rf $HOME/config/.git $HOME/.config/
 cp -rf $HOME/config/.gitignore $HOME/.config/
+# apply the config after every `git pull` (install/apply-config.sh)
+git -C $HOME/.config config core.hooksPath install/hooks
+# and now: links this machine's files (macbook) and builds the hotkeys
+$HOME/.config/install/apply-config.sh
 
 mkdir -p $HOME/.k9s
 

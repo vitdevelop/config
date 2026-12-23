@@ -1,0 +1,12 @@
+# bspwm settings only for the macbook, read by bspwm/bspwmrc (sh)
+
+# Touchpads only (mice keep their own settings); one plugged in later gets them too.
+bspc input touchpad --natural-scroll on
+# click with two fingers: right button, with three: middle
+bspc input touchpad --click-method clickfinger
+bspc input touchpad --tap on
+# ignore the touchpad while typing
+bspc input touchpad --dwt on
+# speed, -1 to 1
+bspc input touchpad --accel 0
+bspc input touchpad --scroll-factor 0.7

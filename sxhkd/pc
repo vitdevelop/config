@@ -1,0 +1,7 @@
+# Hotkeys only for the PC, added to sxhkd/common by build.sh
+
+# display light
+super + F6
+	brightnessctl set 5%-
+super + F7
+	brightnessctl set +5%

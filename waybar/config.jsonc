@@ -27,10 +27,17 @@
     "custom/nvidia",
     "battery",
     // "battery#bat2",
+    "custom/keyboard-layout",
     "clock",
     "tray"
   ],
   // Modules configuration
+  "custom/keyboard-layout": {
+    "exec": "~/.config/waybar/keyboard-layout.sh",
+    "restart-interval": 5,
+    "format": "\uf11c {}",
+    "tooltip": false
+  },
   "ext/workspaces": {
     "format": "{icon}",
     "sort-by-id": true,
