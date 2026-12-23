@@ -27,6 +27,15 @@ bspc config presel_feedback_color '#404040'
 # --- Input (replaces Hyprland's `input` block; the layout itself comes from the
 # XKB_DEFAULT_* variables exported by bspwm-rs-session) ------------------------
 bspc input keyboard -r 66 350
+# Touchpads only (mice keep their own settings); one plugged in later gets them too.
+bspc input touchpad --natural-scroll on
+# click with two fingers: right button, with three: middle
+bspc input touchpad --click-method clickfinger
+bspc input touchpad --tap on
+# ignore the touchpad while typing
+bspc input touchpad --dwt on
+bspc input touchpad --accel 0.3
+bspc input touchpad --scroll-factor 0.7
 
 # --- Rules: from the old bspwmrc. Wayland app ids differ in case from X11 classes, so both are listed. ---
 bspc rule -a TelegramDesktop desktop='^9' follow=on
