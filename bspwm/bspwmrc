@@ -7,9 +7,6 @@
 CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}"
 [ -r "$CONFIG_DIR/bspwm-rs/session.env" ] && . "$CONFIG_DIR/bspwm-rs/session.env"
 
-# Join the shared and the machine's hotkeys into sxhkdrc and load it
-"$CONFIG_DIR/sxhkd/build.sh"
-
 # Desktops 1-10 on every monitor (same base-1 layout as the Hyprland workspaces; the old config used roman numerals).
 for m in $(bspc query -M); do
 	bspc monitor "$m" -d 1 2 3 4 5 6 7 8 9 10
@@ -35,8 +32,6 @@ bspc config presel_feedback_color '#404040'
 # --- Input (replaces Hyprland's `input` block; the layout itself comes from the
 # XKB_DEFAULT_* variables exported by bspwm-rs-session) ------------------------
 bspc input keyboard -r 66 350
-# Scroll Lock LED on = second layout; waybar/keyboard-layout.sh reads it. Same defaults as bspwm-rs-session.
-bspc input keyboard --options "${XKB_DEFAULT_OPTIONS-grp:ralt_rshift_toggle,caps:escape,altwin:swap_alt_win},grp_led:scroll"
 
 # --- This machine's own settings (install/macbook/bspwm/macbook on the macbook, none on the PC) ---
 [ -r "$BSPWM_MACHINE" ] && . "$BSPWM_MACHINE"

@@ -1,4 +1,4 @@
-# Hotkeys only for the PC, added to sxhkd/common by build.sh
+# Hotkeys only for the PC, linked to ~/.config/bspwm-rs/sxhkdrc by install/apply-config.sh
 
 # display light
 super + F6

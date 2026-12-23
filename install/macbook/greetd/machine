@@ -1,0 +1,4 @@
+# Login screen settings only for the macbook, read by /etc/greetd/bspwm/bspwmrc (sh)
+
+# built-in retina display only, same scale as kanshi/config; other screens keep their own
+bspc output eDP-1 --scale 1.8

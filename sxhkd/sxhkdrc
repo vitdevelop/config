@@ -1,5 +1,5 @@
-# Hotkeys shared by all machines. build.sh joins this file and the machine's own one into sxhkdrc
-# (generated, do not edit): sxhkd/pc, or SXHKD_MACHINE from session.env.
+# Hotkeys shared by all machines. bspwm-rs also reads ~/.config/bspwm-rs/sxhkdrc, a link to this machine's own
+# ones: install/macbook/sxhkd/macbook or sxhkd/pc (made by install/apply-config.sh).
 #
 # bspwm-rs hotkeys: the sxhkdrc from ~/.config's git history, with the
 # X11-only parts replaced (dmenu -> rofi, betterlockscreen -> swaylock, xbacklight -> brightnessctl,
@@ -28,7 +28,7 @@ super + v
 
 # reload the hotkeys
 super + Escape
-	~/.config/sxhkd/build.sh
+	pkill -USR1 -x bspwm-rs
 
 #
 # bspwm hotkeys

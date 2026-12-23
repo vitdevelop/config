@@ -35,6 +35,9 @@ magick /usr/share/backgrounds/archlinux/landscape.jpg -blur 0x15 /tmp/greeter-ba
 sudo install -m 644 /tmp/greeter-background.jpg /etc/greetd/background.jpg
 rm /tmp/greeter-background.jpg
 sudo install -m 755 $INSTALL_DIR/greetd/bspwm/bspwmrc /etc/greetd/bspwm/bspwmrc
+case "$(cat /sys/class/dmi/id/product_name 2>/dev/null)" in
+    MacBook*) sudo install -m 644 $INSTALL_DIR/macbook/greetd/machine /etc/greetd/bspwm/machine ;;
+esac
 
 # Auto-unlock the gnome-keyring on login (needed by apps that store secrets there, e.g. some
 # browsers); otherwise they'd prompt for the keyring password separately after login.

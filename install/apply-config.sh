@@ -1,6 +1,6 @@
 #!/bin/bash
-# Applies the config after a pull: links the machine's files, builds the hotkeys and reloads the
-# running bspwm-rs session. Run by install/hooks after `git pull`; safe to run by hand.
+# Applies the config after a pull: links the machine's files and reloads the running
+# bspwm-rs session. Run by install/hooks after `git pull`; safe to run by hand.
 # Enable the hooks once per machine: git -C ~/.config config core.hooksPath install/hooks
 
 CONFIG_DIR="$(dirname "$(dirname "$(readlink -f "$0")")")"
@@ -8,9 +8,8 @@ cd "$CONFIG_DIR" || exit
 
 case "$(cat /sys/class/dmi/id/product_name 2>/dev/null)" in
 	MacBook*) bash install/macbook/update_config.sh ;;
+	*) mkdir -p bspwm-rs && ln -sf "$CONFIG_DIR/sxhkd/pc" bspwm-rs/sxhkdrc ;;
 esac
-
-sxhkd/build.sh
 
 # no session, or not reachable from here (ssh, console): the next login picks everything up
 if ! command -v bspc-rs >/dev/null || ! bspc-rs query -M >/dev/null 2>&1; then

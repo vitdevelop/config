@@ -4,5 +4,8 @@
 bspc config border_width 0
 bspc config window_gap 0
 
+# this machine's own settings, installed by install-greeter.sh (none on the PC)
+[ -r /etc/greetd/bspwm/machine ] && . /etc/greetd/bspwm/machine
+
 regreet
 bspc quit

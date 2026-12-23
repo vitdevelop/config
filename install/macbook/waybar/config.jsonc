@@ -31,8 +31,11 @@
   ],
   // Modules configuration
   "custom/keyboard-layout": {
-    "exec": "~/.config/waybar/keyboard-layout.sh",
+    // "keyboard_layout 0 us" -> "US"; needs bspwm-rs with the keyboard_layout event
+    "exec": "bspc subscribe keyboard_layout | sed -un 's/.* //; s/.*/\\U&/p'",
     "restart-interval": 5,
+    "on-click": "bspc input keyboard --active-layout next",
+    "on-click-right": "bspc input keyboard --active-layout prev",
     "format": "\uf11c {}",
     "tooltip": false
   },
