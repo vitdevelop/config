@@ -7,7 +7,8 @@
   "spacing": 4, // Gaps between modules (4px)
   // Choose the order of the modules
   "modules-left": [
-    "ext/workspaces"
+    "ext/workspaces",
+    "disk#root"
   ],
   /* "modules-center": [ */
   /* // "hyprland/window" */
@@ -78,6 +79,12 @@
     "format": "\uf2db {usage}% ",
     "tooltip": false,
     "interval": 1
+  },
+  // home is on the same partition here, so there is no disk#home as on the PC
+  "disk#root": {
+    "path": "/",
+    "format": "\uf0a0 / {used}/{total}",
+    "interval": 30
   },
   "memory": {
     "format": "\uf538 {}% ",
